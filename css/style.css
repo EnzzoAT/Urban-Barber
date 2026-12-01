@@ -1,0 +1,870 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #17110d;
+  --panel: #211811;
+  --panel-2: #2a1e16;
+  --text: #f3e9dc;
+  --muted: #b5a18d;
+  --line: rgba(235, 203, 164, .17);
+  --accent: #c88743;
+  --accent-light: #e5ad69;
+  --display: "Barlow Condensed", Impact, sans-serif;
+  --body: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.topline {
+  height: 4px;
+  background: var(--accent);
+}
+
+.site-header {
+  height: 88px;
+  padding: 0 7vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(23, 17, 13, .96);
+  position: relative;
+  z-index: 10;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent-light);
+  transform: rotate(-8deg);
+}
+
+.brand-mark svg {
+  width: 22px;
+}
+
+.brand-name {
+  font: 800 22px/ .8 var(--display);
+  letter-spacing: 1.2px;
+}
+
+.brand-name span {
+  display: block;
+  color: var(--accent-light);
+  font-size: 13px;
+  letter-spacing: 4px;
+  margin-top: 6px;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.main-nav a:not(.nav-cta) {
+  color: #c9b9a7;
+  transition: color .2s;
+}
+
+.main-nav a:hover, .text-link:hover {
+  color: var(--accent-light);
+}
+
+.nav-cta {
+  padding: 14px 18px;
+  background: var(--accent);
+  color: #1a1009;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-cta svg, .button svg {
+  width: 16px;
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--text);
+  background: none;
+  border: 0;
+}
+
+.hero {
+  min-height: 660px;
+  height: min(780px, calc(100vh - 92px));
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #21170f;
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(18, 12, 8, .96) 0%, rgba(18, 12, 8, .83) 42%, rgba(18, 12, 8, .2) 100%), url("../assets/images/hero-barbershop.jpg") center 48%/cover no-repeat;
+}
+
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(15, 10, 7, .4), transparent 35%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  width: min(650px, 80%);
+  margin-left: 10vw;
+  padding: 60px 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.eyebrow span {
+  width: 25px;
+  height: 2px;
+  background: var(--accent);
+}
+
+h1, h2, h3, p {
+  margin-top: 0;
+}
+
+.hero h1 {
+  font: 900 clamp(64px, 9vw, 126px)/.82 var(--display);
+  letter-spacing: -2px;
+  margin: 28px 0;
+}
+
+h1 em, h2 em {
+  color: var(--accent-light);
+  font-style: normal;
+}
+
+.hero-copy {
+  color: #d0c0ae;
+  max-width: 430px;
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 34px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 0;
+  padding: 17px 22px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .2s, background .2s;
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: var(--accent-light);
+}
+
+.button-primary {
+  background: var(--accent);
+  color: #1b1009;
+}
+
+.text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: #e4d5c4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color .2s;
+}
+
+.text-link svg {
+  width: 15px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 80px;
+  color: #b7a18a;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.note-line {
+  width: 48px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.ticker {
+  overflow: hidden;
+  background: var(--accent);
+  color: #1b110a;
+  padding: 14px 0;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 32px;
+  animation: marquee 28s linear infinite;
+  font: 800 17px var(--display);
+  letter-spacing: 2px;
+}
+
+.ticker-track b {
+  font-size: 15px;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.section {
+  padding: 110px 10vw;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.section-heading h2, .about-copy h2, .booking-text h2 {
+  font: 900 clamp(48px, 6vw, 78px)/.86 var(--display);
+  letter-spacing: -1px;
+  margin: 20px 0 0;
+}
+
+.section-intro {
+  max-width: 300px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0 0 4px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.service-card {
+  position: relative;
+  min-height: 290px;
+  padding: 30px 24px 24px;
+  border-right: 1px solid var(--line);
+  transition: background .25s;
+}
+
+.service-card:first-child {
+  border-left: 1px solid var(--line);
+}
+
+.service-card:hover {
+  background: var(--panel);
+}
+
+.service-card > svg {
+  width: 29px;
+  height: 29px;
+  color: var(--accent-light);
+  margin: 32px 0 22px;
+}
+
+.service-number {
+  position: absolute;
+  top: 25px;
+  right: 24px;
+  font: 600 17px var(--display);
+  color: #806b56;
+}
+
+.service-card h3 {
+  font: 800 31px var(--display);
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.service-card p {
+  min-height: 45px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.service-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.service-bottom strong {
+  color: var(--accent-light);
+  font: 700 25px var(--display);
+}
+
+.service-bottom span {
+  color: #9a8671;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.service-card-featured {
+  background: #2b1d13;
+}
+
+.service-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--accent);
+  color: #1b110a;
+  padding: 6px 10px;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.price-note {
+  color: #806e5c;
+  font-size: 10px;
+  margin-top: 16px;
+}
+
+.about-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 570px;
+  background: #211811;
+}
+
+.about-image {
+  min-height: 570px;
+  position: relative;
+  background: linear-gradient(0deg, rgba(20, 12, 7, .15), rgba(20, 12, 7, .15)), url("../assets/images/about-barber.jpg") center/cover no-repeat;
+}
+
+.image-stamp {
+  position: absolute;
+  right: -34px;
+  bottom: 48px;
+  width: 110px;
+  height: 110px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: var(--accent);
+  color: #1b1009;
+  font-size: 9px;
+  letter-spacing: 2px;
+  transform: rotate(7deg);
+}
+
+.image-stamp strong {
+  font: 900 32px var(--display);
+}
+
+.about-copy {
+  align-self: center;
+  padding: 80px 10vw 80px 8vw;
+}
+
+.about-copy h2 {
+  font-size: clamp(48px, 5.4vw, 72px);
+  margin: 22px 0;
+}
+
+.about-copy > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  max-width: 430px;
+  margin: 26px 0;
+}
+
+.atmosphere-section {
+  background: var(--bg);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  grid-template-rows: 230px 230px;
+  gap: 14px;
+}
+
+.gallery-tile {
+  position: relative;
+  background-color: #332316;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.gallery-tile::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(12, 8, 5, .8));
+}
+
+.gallery-tile span {
+  position: absolute;
+  z-index: 1;
+  bottom: 18px;
+  left: 20px;
+  font: 700 18px var(--display);
+  letter-spacing: 1px;
+}
+
+.gallery-main {
+  grid-row: span 2;
+  background-image: url("../assets/images/shop-interior.jpg");
+}
+
+.gallery-tools {
+  background-image: url("../assets/images/tools-detail.jpg");
+}
+
+.gallery-chair {
+  background-image: url("../assets/images/barber-chair.jpg");
+}
+
+.booking-section {
+  padding: 105px 10vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10vw;
+  background: #241910;
+  border-top: 1px solid var(--line);
+}
+
+.booking-text h2 {
+  font-size: clamp(48px, 5.5vw, 76px);
+  margin: 22px 0;
+}
+
+.booking-text > p:not(.eyebrow) {
+  max-width: 390px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.booking-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #c3b09b;
+  font-size: 12px;
+  margin-top: 22px;
+}
+
+.booking-detail svg {
+  width: 17px;
+  color: var(--accent-light);
+}
+
+.booking-detail strong {
+  color: var(--text);
+  margin-left: 5px;
+}
+
+.booking-form {
+  padding: 34px;
+  background: #17110d;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-form label {
+  color: var(--accent-light);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+}
+
+.booking-form label span {
+  color: #8d7965;
+}
+
+.booking-form input, .booking-form select, .booking-form textarea {
+  width: 100%;
+  padding: 13px 12px;
+  color: var(--text);
+  background: #241a13;
+  border: 1px solid #493526;
+  outline: none;
+  font-size: 12px;
+  border-radius: 0;
+}
+
+.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.booking-form input::placeholder, .booking-form textarea::placeholder {
+  color: #806f5e;
+}
+
+.booking-form select option {
+  background: #241a13;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.submit-button {
+  margin-top: 12px;
+  width: 100%;
+}
+
+.booking-form small {
+  text-align: center;
+  color: #8c7967;
+  font-size: 14px;
+}
+
+.site-footer {
+  padding: 55px 10vw 22px;
+  background: #100c09;
+}
+
+.site-footer > p {
+  color: #8f7c68;
+  font-size: 16px;
+  margin: 20px 0 28px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--line);
+  color: #c0ad99;
+  font-size: 11px;
+}
+
+.footer-links a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.footer-links svg {
+  width: 13px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 20px;
+  color: #796957;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 900px) {
+
+  .site-header {
+    padding: 0 5vw;
+  }
+
+  .menu-toggle {
+    display: block;
+    cursor: pointer;
+  }
+
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    right: 0;
+    padding: 24px 5vw 30px;
+    background: #17110d;
+    border-bottom: 1px solid var(--line);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 22px;
+  }
+
+  .main-nav.open {
+    display: flex;
+  }
+
+  .nav-cta {
+    justify-content: center;
+  }
+
+  .hero-content {
+    margin-left: 7vw;
+  }
+
+  .section {
+    padding: 85px 7vw;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .service-card:nth-child(3) {
+    border-left: 1px solid var(--line);
+  }
+
+  .about-copy {
+    padding: 65px 7vw;
+  }
+
+  .booking-section {
+    padding: 85px 7vw;
+    gap: 5vw;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .site-header {
+    height: 74px;
+  }
+
+  .main-nav {
+    top: 74px;
+  }
+
+  .hero {
+    min-height: 650px;
+    height: calc(88svh - 74px);
+  }
+
+  .hero-photo {
+    background-position: 58% center;
+  }
+
+  .hero-content {
+    width: 88%;
+    margin-left: 6vw;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 17vw, 88px);
+  }
+
+  .hero-copy {
+    max-width: 320px;
+    font-size: 13px;
+  }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .hero-note {
+    margin-top: 55px;
+  }
+
+  .section {
+    padding: 75px 6vw;
+  }
+
+  .section-heading {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .section-intro {
+    margin-top: 22px;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service-card {
+    min-height: 270px;
+    padding: 24px 15px 18px;
+  }
+
+  .service-card h3 {
+    font-size: 26px;
+  }
+
+  .service-card p {
+    font-size: 11px;
+  }
+
+  .service-number {
+    right: 14px;
+    top: 20px;
+  }
+
+  .service-bottom strong {
+    font-size: 22px;
+  }
+
+  .service-bottom span {
+    font-size: 8px;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+  }
+
+  .about-image {
+    min-height: 360px;
+  }
+
+  .image-stamp {
+    right: 18px;
+    bottom: -28px;
+    width: 90px;
+    height: 90px;
+  }
+
+  .about-copy {
+    padding: 75px 7vw 70px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 220px 160px;
+  }
+
+  .gallery-main {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .gallery-tile span {
+    font-size: 15px;
+  }
+
+  .booking-section {
+    grid-template-columns: 1fr;
+    padding: 75px 6vw;
+    gap: 35px;
+  }
+
+  .booking-form {
+    padding: 23px 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+  }
+
+  .site-footer {
+    padding: 45px 6vw 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
